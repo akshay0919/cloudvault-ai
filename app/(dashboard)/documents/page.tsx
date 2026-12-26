@@ -1,18 +1,19 @@
 import type { Metadata } from "next"
-import { DocumentsTable } from "@/components/dashboard/documents-table"
-import { PageHeader } from "@/components/dashboard/page-header"
-import { documents } from "@/lib/mock-data"
+import { DocumentsList } from "@/components/documents/documents-list"
+import { PageHeader } from "@/components/layout/page-header"
 
-export const metadata: Metadata = { title: "Documents — CloudVault AI" }
+export const metadata: Metadata = { title: "Documents" }
 
-export default function DocumentsPage() {
+export default async function DocumentsPage({ searchParams }: PageProps<"/documents">) {
+  const { q } = await searchParams
+  const search = typeof q === "string" && q.trim() ? q.trim() : undefined
+
   return (
     <>
       <PageHeader title="Documents" description="Every file stored in your CloudVault workspace." />
-      <DocumentsTable
-        title="All Documents"
-        description={`${documents.length} files`}
-        documents={documents}
+      <DocumentsList
+        title={search ? `Results for “${search}”` : "All Documents"}
+        params={search ? { search } : undefined}
       />
     </>
   )

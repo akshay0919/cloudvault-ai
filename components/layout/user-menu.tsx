@@ -1,5 +1,6 @@
 "use client"
 
+import { useRouter } from "next/navigation"
 import { CreditCard, LogOut, Settings, User } from "lucide-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -12,9 +13,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { currentUser } from "@/lib/mock-data"
+import { ROUTES } from "@/constants/routes"
+import { useCurrentUser, useSignOut } from "@/hooks/use-auth"
+import { getInitials } from "@/utils/format"
 
 export function UserMenu() {
+  const router = useRouter()
+  const { data: user } = useCurrentUser()
+  const { mutate: signOut, isPending: isSigningOut } = useSignOut()
+
+  const handleSignOut = () => signOut(undefined, { onSuccess: () => router.push(ROUTES.signIn) })
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -24,15 +33,15 @@ export function UserMenu() {
       >
         <Avatar className="size-8">
           <AvatarFallback className="bg-secondary text-xs font-semibold text-secondary-foreground">
-            {currentUser.initials}
+            {user ? getInitials(user.name) : null}
           </AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex flex-col gap-0.5">
-            <span className="text-sm font-medium text-foreground">{currentUser.name}</span>
-            <span className="text-xs font-normal text-muted-foreground">{currentUser.email}</span>
+            <span className="text-sm font-medium text-foreground">{user?.name ?? "Guest"}</span>
+            <span className="text-xs font-normal text-muted-foreground">{user?.email ?? "Not signed in"}</span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
@@ -51,7 +60,7 @@ export function UserMenu() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleSignOut} disabled={isSigningOut}>
           <LogOut aria-hidden="true" />
           Sign out
         </DropdownMenuItem>

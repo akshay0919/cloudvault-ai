@@ -1,7 +1,10 @@
-import { storage } from "@/lib/mock-data"
+import { STORAGE_CATEGORY_COLORS } from "@/constants/documents"
+import { cn } from "@/lib/utils"
+import type { StorageUsage } from "@/types"
+import { calculatePercentage } from "@/utils/format"
 
-export function StorageMeter() {
-  const percent = Math.round((storage.usedGb / storage.totalGb) * 100)
+export function StorageMeter({ usage }: { usage: StorageUsage }) {
+  const percent = calculatePercentage(usage.usedBytes, usage.totalBytes)
   return (
     <div className="flex flex-col gap-2">
       <div
@@ -12,18 +15,21 @@ export function StorageMeter() {
         aria-valuemin={0}
         aria-valuemax={100}
       >
-        {storage.breakdown.map((segment) => (
+        {usage.segments.map((segment) => (
           <div
-            key={segment.label}
-            className={segment.color}
-            style={{ width: `${(segment.gb / storage.totalGb) * 100}%` }}
+            key={segment.category}
+            className={STORAGE_CATEGORY_COLORS[segment.category]}
+            style={{ width: `${(segment.bytes / usage.totalBytes) * 100}%` }}
           />
         ))}
       </div>
       <ul className="flex flex-wrap gap-x-3 gap-y-1">
-        {storage.breakdown.map((segment) => (
-          <li key={segment.label} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span className={`size-2 rounded-full ${segment.color}`} aria-hidden="true" />
+        {usage.segments.map((segment) => (
+          <li key={segment.category} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span
+              className={cn("size-2 rounded-full", STORAGE_CATEGORY_COLORS[segment.category])}
+              aria-hidden="true"
+            />
             {segment.label}
           </li>
         ))}

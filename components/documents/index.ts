@@ -1,0 +1,5 @@
+export { DocumentsList } from "./documents-list"
+export { DocumentsTable } from "./documents-table"
+export { FileTypeIcon } from "./file-type-icon"
+export { StatusBadge } from "./status-badge"
+export { UploadButton } from "./upload-button"

@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next"
 import { Inter, Geist_Mono } from "next/font/google"
-import { TooltipProvider } from "@/components/ui/tooltip"
+import { APP_DESCRIPTION, APP_NAME } from "@/constants/app"
+import { AppProviders } from "@/providers/app-providers"
 import "./globals.css"
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] })
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "CloudVault AI — Dashboard",
-  description:
-    "AI-powered cloud document management. Store, organize, and summarize your documents with CloudVault AI.",
+  title: { default: `${APP_NAME} — Dashboard`, template: `%s — ${APP_NAME}` },
+  description: APP_DESCRIPTION,
 }
 
 export const viewport: Viewport = {
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geistMono.variable} bg-background h-full antialiased`}
     >
       <body className="min-h-full font-sans">
-        <TooltipProvider>{children}</TooltipProvider>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   )

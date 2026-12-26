@@ -1,4 +1,4 @@
-import { UploadButton } from "./upload-button"
+import { UploadButton } from "@/components/documents/upload-button"
 
 export function PageHeader({ title, description }: { title: string; description: string }) {
   return (
