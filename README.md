@@ -1,54 +1,169 @@
-# CloudVault AI
+# ☁️ CloudVault AI
 
-Production-oriented SaaS platform for encrypted cloud document management and AI-powered summarization on AWS.
+> AI-powered cloud document management platform built with AWS Serverless, Next.js, FastAPI, and Amazon Bedrock.
 
-## Tech Stack
+CloudVault AI is a modern SaaS-style application that combines secure cloud document storage with Generative AI. Users can upload documents, organize them, and interact with them using AI-powered features such as document summarization, semantic search, and document chat.
 
-- **Frontend**: Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, AWS Amplify
-- **Control Plane**: Python, AWS Lambda, Amazon API Gateway, Amazon Cognito, Amazon S3, Amazon DynamoDB
-- **AI Service**: Python, FastAPI, Amazon Bedrock (`bedrock-runtime`), Amazon CloudWatch
+> **Status:** 🚧 In Active Development
 
-## Repository Structure
+---
+
+## ✨ Features
+
+### Authentication
+- Secure user authentication with Amazon Cognito
+- Sign up, Sign in, Sign out
+- Protected routes
+- JWT-based authorization
+
+### Document Management
+- Upload PDF, DOCX, and image files
+- Secure file storage with Amazon S3
+- Document metadata stored in DynamoDB
+- Download, rename, delete, and search documents
+
+### AI Features
+- AI-powered document summaries
+- Chat with uploaded documents
+- Automatic document tagging
+- Semantic document search
+- AI-powered file naming suggestions
+
+### Dashboard
+- Storage usage
+- Recent uploads
+- Document statistics
+- AI usage insights
+
+### DevOps
+- GitHub Actions CI/CD
+- CloudWatch monitoring
+- Serverless AWS architecture
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+- Next.js 15
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+
+### Backend
+- Python
+- FastAPI
+- AWS Lambda
+
+### AWS
+- Amazon S3
+- Amazon Cognito
+- Amazon API Gateway
+- Amazon DynamoDB
+- Amazon Bedrock
+- Amazon CloudWatch
+- AWS IAM
+
+### Tools
+- GitHub
+- GitHub Actions
+- v0
+- Google Antigravity
+
+---
+
+## 🏗 Architecture
+
+```text
+Frontend (Next.js)
+        │
+Amazon Cognito
+        │
+API Gateway
+        │
+ ┌──────┴────────┐
+ │               │
+AWS Lambda   FastAPI (AI)
+ │               │
+ │        Amazon Bedrock
+ │
+DynamoDB
+ │
+Amazon S3
+```
+
+---
+
+## 📂 Project Structure
 
 ```text
 cloudvault-ai/
-├── frontend/          # Next.js App Router web application
+│
+├── frontend/
 ├── backend/
-│   ├── lambda/        # AWS Lambda handlers (upload, documents, metadata, auth, common)
-│   └── fastapi/       # FastAPI AI summarization service (Amazon Bedrock)
-├── infra/             # IAM trust roles, least-privilege policies, AWS topology
-├── docs/              # Architecture, API, database, deployment, and ADR docs
-└── .github/workflows/ # CI validation pipeline
+│   ├── lambda/
+│   └── fastapi/
+├── infra/
+├── docs/
+├── .github/
+└── README.md
 ```
 
-## Local Development
+---
 
-### Frontend
+## 🚀 Roadmap
 
-```bash
-cd frontend
-cp .env.local.example .env.local
-pnpm install
-pnpm dev
-```
+- [x] Project initialization
+- [x] UI foundation
+- [ ] AWS Cognito authentication
+- [ ] S3 document uploads
+- [ ] DynamoDB metadata
+- [ ] API Gateway & Lambda APIs
+- [ ] AI document summarization
+- [ ] Document chat (Amazon Bedrock)
+- [ ] Semantic search
+- [ ] Dashboard analytics
+- [ ] CI/CD pipeline
+- [ ] Production deployment
 
-By default (`NEXT_PUBLIC_USE_MOCKS=true`), the frontend runs against an in-memory mock repository so you can explore `/`, `/dashboard`, `/documents`, `/settings`, and `/sign-in` without AWS credentials.
+---
 
-### FastAPI AI Service
+## 🎯 Project Goals
 
-```bash
-cd backend/fastapi
-cp .env.example .env
-python -m venv .venv
-# Activate venv, then:
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
+This project demonstrates:
 
-## Documentation
+- Cloud Architecture
+- Serverless Computing
+- Authentication & Security
+- AWS Best Practices
+- REST API Development
+- Full-Stack Development
+- Generative AI Integration
+- Infrastructure Design
+- Modern React Development
+- Production-ready Software Engineering
 
-- [Architecture Overview](docs/architecture.md)
-- [API Specification](docs/api.md)
-- [DynamoDB Schema](docs/database.md)
-- [AWS Deployment Guide](docs/deployment.md)
-- [Architecture Decisions](docs/decisions.md)
+---
+
+## 📸 Screenshots
+
+> Screenshots and demo GIFs will be added as development progresses.
+
+---
+
+## 📖 Documentation
+
+Project documentation is available in the `docs/` directory.
+
+- Architecture
+- API Design
+- Database Design
+- Deployment Guide
+- Engineering Decisions
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
