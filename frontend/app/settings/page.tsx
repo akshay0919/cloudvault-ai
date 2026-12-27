@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton"
 import { env } from "@/lib/config"
 import { WORKSPACE_NAME } from "@/constants/app"
-import { useCurrentUser } from "@/hooks/use-auth"
+import { useCurrentUser } from "@/hooks/useAuth"
 
 function SettingRow({ label, value }: { label: string; value: string }) {
   return (

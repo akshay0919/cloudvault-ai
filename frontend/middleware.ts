@@ -20,12 +20,11 @@ function hasCognitoSessionCookie(request: NextRequest): boolean {
 }
 
 /**
- * Enforces route-level authentication when Cognito + live API mode are active.
- * In mock mode (when Cognito env vars are unset or NEXT_PUBLIC_USE_MOCKS !== "false"),
- * requests pass through so local UI development works without an AWS session.
+ * Enforces route-level authentication whenever Amazon Cognito is configured.
+ * When Cognito env vars are unset, requests pass through for local mock development.
  */
 export function middleware(request: NextRequest) {
-  if (env.useMocks || !env.isCognitoConfigured) {
+  if (!env.isCognitoConfigured) {
     return NextResponse.next()
   }
 

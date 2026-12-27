@@ -1,7 +1,7 @@
 import axios from "axios"
 import { env } from "@/lib/config"
 import { ApiError } from "@/lib/api-error"
-import { getAccessToken } from "@/services/auth/auth.service"
+import { getAccessToken } from "@/services/auth.service"
 import type { ApiErrorBody } from "@/types"
 
 const REQUEST_TIMEOUT_MS = 30_000

@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ROUTES } from "@/constants/routes"
-import { useCurrentUser, useSignOut } from "@/hooks/use-auth"
+import { useCurrentUser, useSignOut } from "@/hooks/useAuth"
 import { getInitials } from "@/utils/format"
 
 export function UserMenu() {

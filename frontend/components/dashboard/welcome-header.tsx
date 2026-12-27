@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/page-header"
-import { useCurrentUser } from "@/hooks/use-auth"
+import { useCurrentUser } from "@/hooks/useAuth"
 import { getFirstName } from "@/utils/format"
 
 export function WelcomeHeader() {
