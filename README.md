@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CloudVault AI
 
-## Getting Started
+Production-oriented SaaS platform for encrypted cloud document management and AI-powered summarization on AWS.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Frontend**: Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, AWS Amplify
+- **Control Plane**: Python, AWS Lambda, Amazon API Gateway, Amazon Cognito, Amazon S3, Amazon DynamoDB
+- **AI Service**: Python, FastAPI, Amazon Bedrock (`bedrock-runtime`), Amazon CloudWatch
+
+## Repository Structure
+
+```text
+cloudvault-ai/
+├── frontend/          # Next.js App Router web application
+├── backend/
+│   ├── lambda/        # AWS Lambda handlers (upload, documents, metadata, auth, common)
+│   └── fastapi/       # FastAPI AI summarization service (Amazon Bedrock)
+├── infra/             # IAM trust roles, least-privilege policies, AWS topology
+├── docs/              # Architecture, API, database, deployment, and ADR docs
+└── .github/workflows/ # CI validation pipeline
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd frontend
+cp .env.local.example .env.local
+pnpm install
+pnpm dev
+```
 
-## Learn More
+By default (`NEXT_PUBLIC_USE_MOCKS=true`), the frontend runs against an in-memory mock repository so you can explore `/`, `/dashboard`, `/documents`, `/settings`, and `/sign-in` without AWS credentials.
 
-To learn more about Next.js, take a look at the following resources:
+### FastAPI AI Service
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd backend/fastapi
+cp .env.example .env
+python -m venv .venv
+# Activate venv, then:
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentation
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Architecture Overview](docs/architecture.md)
+- [API Specification](docs/api.md)
+- [DynamoDB Schema](docs/database.md)
+- [AWS Deployment Guide](docs/deployment.md)
+- [Architecture Decisions](docs/decisions.md)
